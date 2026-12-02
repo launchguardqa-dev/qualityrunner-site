@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quality Runner | Website and email health checks for local businesses</title>
+<meta name="description" content="Quality Runner tests your contact form, booking page and email setup every day, and tells you the same day something breaks. Free Lead-Path Snapshot. Based in Spring Valley, CA.">
+<meta property="og:title" content="Quality Runner">
+<meta property="og:description" content="Never miss a lead because something quietly broke. Daily website and email checks for local businesses and nonprofits.">
+<meta property="og:url" content="https://qualityrunner.com/">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b5cad'/%3E%3Cpath d='M18 33l9 9 19-20' stroke='white' stroke-width='7' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --ink:#1f2933; --muted:#52606d; --brand:#0b5cad; --brand-dark:#084a8c;
+    --line:#d9e2ec; --soft:#f3f7fb; --bg:#ffffff; --card:#ffffff;
+    --pass:#1e7b34; --pass-bg:#e6f4ea; --fail:#b3261e; --fail-bg:#fdecea;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ink:#e4e7eb; --muted:#9aa5b1; --brand:#5aa2f0; --brand-dark:#7db5f3;
+      --line:#323f4b; --soft:#1b2631; --bg:#111a22; --card:#16212b;
+      --pass:#7fd18f; --pass-bg:#1c3324; --fail:#f28b82; --fail-bg:#3a1f1d;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin:0; font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif; color:var(--ink); background:var(--bg); line-height:1.55; font-size:17px; }
+  a { color: var(--brand); }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+
+  /* Header */
+  .top { border-bottom: 1px solid var(--line); background: var(--bg); position: sticky; top: 0; z-index: 5; }
+  .top .wrap { display:flex; align-items:center; justify-content:space-between; height: 64px; gap: 12px; }
+  .logo { display:flex; align-items:center; gap:10px; font-weight:700; font-size:20px; color:var(--ink); text-decoration:none; }
+  .logo svg { width:30px; height:30px; flex: none; }
+  .top nav { display:flex; gap: 22px; align-items:center; }
+  .top nav a { color: var(--muted); text-decoration:none; font-size:15px; }
+  .top nav a:hover { color: var(--ink); }
+  .btn { display:inline-block; background:var(--brand); color:#fff !important; text-decoration:none; font-weight:600; padding: 12px 20px; border-radius: 8px; border: 2px solid var(--brand); }
+  .btn:hover { background: var(--brand-dark); border-color: var(--brand-dark); }
+  .btn.ghost { background: transparent; color: var(--brand) !important; }
+  .btn.small { padding: 8px 14px; font-size: 15px; }
+  @media (prefers-color-scheme: dark) { .btn { color:#0d1b2a !important; } .btn.ghost { color: var(--brand) !important; } }
+
+  /* Hero */
+  .hero { padding: 72px 0 56px; }
+  .hero .wrap { display:grid; grid-template-columns: 1.15fr .85fr; gap: 48px; align-items:center; }
+  .eyebrow { color: var(--brand); font-weight:600; font-size:14px; letter-spacing:.06em; text-transform:uppercase; margin:0 0 10px; }
+  h1 { font-size: 44px; line-height:1.12; margin: 0 0 18px; letter-spacing:-.01em; }
+  .lead { font-size: 19px; color: var(--muted); margin: 0 0 28px; max-width: 34em; }
+  .cta-row { display:flex; gap: 12px; flex-wrap: wrap; }
+
+  .report { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 20px; box-shadow: 0 10px 30px rgba(15, 40, 70, .08); }
+  .report h3 { margin: 0 0 4px; font-size: 16px; }
+  .report .sub { color: var(--muted); font-size: 13px; margin: 0 0 14px; }
+  .row { display:flex; justify-content:space-between; align-items:center; padding: 9px 0; border-top: 1px solid var(--line); font-size: 15px; }
+  .pill { font-size: 12px; font-weight:700; padding: 3px 10px; border-radius: 999px; }
+  .pill.ok { background: var(--pass-bg); color: var(--pass); }
+  .pill.bad { background: var(--fail-bg); color: var(--fail); }
+  .report .foot { font-size: 12px; color: var(--muted); margin-top: 10px; }
+
+  /* Sections */
+  section { padding: 64px 0; }
+  section.alt { background: var(--soft); }
+  h2 { font-size: 32px; line-height:1.2; margin: 0 0 12px; }
+  .intro { color: var(--muted); max-width: 40em; margin: 0 0 32px; }
+  .grid3 { display:grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 22px; }
+  .card h3 { margin: 0 0 8px; font-size: 19px; }
+  .card p { margin: 0; color: var(--muted); font-size: 16px; }
+  .num { display:inline-flex; width:32px; height:32px; border-radius: 50%; background: var(--brand); color: #fff; font-weight:700; align-items:center; justify-content:center; margin-bottom: 12px; }
+  @media (prefers-color-scheme: dark) { .num { color:#0d1b2a; } }
+
+  /* Try it */
+  .try { display:grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items:start; }
+  .try ol { margin: 0; padding-left: 22px; }
+  .try li { margin-bottom: 10px; }
+
+  /* Pricing */
+  .tiers { display:grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .tier { background: var(--card); border: 1px solid var(--line); border-top: 5px solid var(--brand); border-radius: 12px; padding: 24px; }
+  .tier h3 { margin: 0; font-size: 20px; }
+  .price { font-size: 36px; font-weight: 700; color: var(--brand); margin: 6px 0 14px; }
+  .price span { font-size: 16px; color: var(--muted); font-weight: 400; }
+  .tier ul { margin:0; padding-left: 20px; color: var(--muted); font-size: 16px; }
+  .tier li { margin-bottom: 6px; }
+  .notes { display:grid; grid-template-columns: repeat(2, 1fr); gap: 10px 32px; margin-top: 28px; font-size: 16px; }
+  .notes p { margin: 0; }
+  .founding { margin-top: 28px; background: var(--card); border-left: 5px solid var(--brand); border-radius: 8px; padding: 16px 20px; }
+
+  /* About + contact */
+  .about { display:grid; grid-template-columns: 1.2fr .8fr; gap: 40px; align-items:start; }
+  .contact-card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 24px; }
+  .contact-card p { margin: 0 0 12px; }
+  .contact-card .big { font-size: 20px; font-weight: 600; }
+  .contact-card .btn { margin-top: 6px; }
+
+  footer { border-top: 1px solid var(--line); padding: 28px 0; color: var(--muted); font-size: 14px; }
+  footer p { margin: 0 0 6px; }
+
+  /* Phone */
+  @media (max-width: 860px) {
+    .top nav a:not(.btn) { display:none; }
+    .hero { padding: 40px 0 32px; }
+    .hero .wrap, .try, .about { grid-template-columns: 1fr; gap: 28px; }
+    h1 { font-size: 34px; }
+    h2 { font-size: 26px; }
+    .grid3, .tiers, .notes { grid-template-columns: 1fr; }
+    section { padding: 44px 0; }
+    .wrap { padding: 0 16px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#0b5cad"/><path d="M18 33l9 9 19-20" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Quality Runner
+    </a>
+    <nav>
+      <a href="#how">How it works</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#about">About</a>
+      <a class="btn small" href="#contact">Free snapshot</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">Website &amp; email health checks</p>
+      <h1>Never miss a lead because something quietly broke.</h1>
+      <p class="lead">Contact forms stop sending. Booking pages fail after an update. Emails start landing in spam. Usually nobody notices for weeks. Quality Runner tests your website and email every day and tells you the same day something breaks.</p>
+      <div class="cta-row">
+        <a class="btn" href="#contact">Get a free Lead-Path Snapshot</a>
+        <a class="btn ghost" href="#how">How it works</a>
+      </div>
+    </div>
+    <div class="report" aria-label="Example snapshot results">
+      <h3>Lead-Path Snapshot</h3>
+      <p class="sub">Example results for a local business</p>
+      <div class="row"><span>Email authentication (DMARC)</span><span class="pill bad">Fix</span></div>
+      <div class="row"><span>Contact form confirmation</span><span class="pill bad">Fix</span></div>
+      <div class="row"><span>Security certificate</span><span class="pill ok">OK</span></div>
+      <div class="row"><span>Booking page on mobile</span><span class="pill ok">OK</span></div>
+      <div class="row"><span>Broken links</span><span class="pill ok">OK</span></div>
+      <p class="foot">Sample only. Your snapshot uses your own website and public records.</p>
+    </div>
+  </div>
+</section>
+
+<section id="how" class="alt">
+  <div class="wrap">
+    <h2>How it works</h2>
+    <p class="intro">Start with a free one-page check. If you want, I keep watching it for you every day after that.</p>
+    <div class="grid3">
+      <div class="card">
+        <div class="num">1</div>
+        <h3>Free snapshot</h3>
+        <p>I check your website and email setup using public information only, then send you a one-page report with plain-English results and quick fixes. No obligation.</p>
+      </div>
+      <div class="card">
+        <div class="num">2</div>
+        <h3>One-time setup</h3>
+        <p>I set up email authentication (SPF, DKIM and DMARC) so your quotes and invoices reach the inbox, and I get daily tests ready for your forms and booking page.</p>
+      </div>
+      <div class="card">
+        <div class="num">3</div>
+        <h3>Daily monitoring</h3>
+        <p>Every day I test your contact form and booking page. If something breaks, you get a text or email the same day. Each month, you get a one-page report.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap try">
+    <div>
+      <h2>Check your own email in 30 seconds</h2>
+      <p class="intro" style="margin-bottom:0">You don't have to take my word for it. This quick test shows what your customers see.</p>
+    </div>
+    <ol>
+      <li>Send an email from your business address to a personal Gmail account.</li>
+      <li>Check Gmail's <b>Spam</b> folder. If it landed there, your customers' quotes and invoices may be landing there too.</li>
+      <li>Open the email, click <b>&#8942;</b> and choose <b>Show original</b>. Look for <b>SPF</b>, <b>DKIM</b> and <b>DMARC</b>. Anything other than <b>PASS</b> is worth fixing.</li>
+    </ol>
+  </div>
+</section>
+
+<section id="pricing" class="alt">
+  <div class="wrap">
+    <h2>Simple monthly plans</h2>
+    <p class="intro">One-time setup is <b>$99</b>. After that, choose a plan. Month to month, cancel any time with 30 days' notice.</p>
+    <div class="tiers">
+      <div class="tier">
+        <h3>Essentials</h3>
+        <div class="price">$99<span> /month</span></div>
+        <ul>
+          <li>Daily contact form test</li>
+          <li>Daily booking page check</li>
+          <li>Weekly email authentication check</li>
+          <li>Same-day alert by text or email</li>
+          <li>One-page monthly report</li>
+        </ul>
+      </div>
+      <div class="tier">
+        <h3>Plus</h3>
+        <div class="price">$199<span> /month</span></div>
+        <ul>
+          <li>Everything in Essentials</li>
+          <li>Weekly review of who is sending email as you</li>
+          <li>Mobile speed tracking</li>
+          <li>Broken link checks across the whole site</li>
+          <li>Quarterly accessibility scan</li>
+        </ul>
+      </div>
+      <div class="tier">
+        <h3>Pro</h3>
+        <div class="price">$399<span> /month</span></div>
+        <ul>
+          <li>Everything in Plus</li>
+          <li>Up to 3 websites or forms</li>
+          <li>Monthly test of your AI chatbot or AI phone receptionist</li>
+          <li>Tracking-tag review (what loads before visitors consent)</li>
+          <li>Priority same-day help</li>
+        </ul>
+      </div>
+    </div>
+    <div class="notes">
+      <p><b>Nonprofits:</b> 20% off monthly plans.</p>
+      <p><b>Permission first:</b> I only test your forms after you sign a short testing permission form.</p>
+      <p><b>Test data only:</b> test messages are clearly marked "TEST – please ignore," and I never store your customers' information.</p>
+      <p><b>Fixes:</b> small email-setting fixes are included. Bigger website changes are coordinated with your web developer.</p>
+    </div>
+    <div class="founding"><b>Founding clients:</b> my first three clients get their first month free in exchange for a short testimonial.</div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap about">
+    <div>
+      <h2>About</h2>
+      <p>I'm David Vasquez, a software quality assurance tester based in Spring Valley, California. My work is finding what breaks before customers do. Quality Runner brings that same daily testing to local businesses and nonprofits that don't have an IT team.</p>
+      <p>I use AI tools to help run checks and draft reports, and I review every result personally. Quality Runner provides technical monitoring and setup. It doesn't provide legal, insurance or privacy-compliance advice.</p>
+    </div>
+    <div class="contact-card" id="contact">
+      <h3 style="margin-top:0">Get your free snapshot</h3>
+      <p>Email or text me your business name and website. You'll get your one-page report within two business days.</p>
+      <p class="big"><a href="mailto:david@qualityrunner.com?subject=Free%20Lead-Path%20Snapshot">david@qualityrunner.com</a></p>
+      <p class="big"><a href="tel:+16199172907">(619) 917-2907</a></p>
+      <a class="btn" href="mailto:david@qualityrunner.com?subject=Free%20Lead-Path%20Snapshot">Request my snapshot</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>&copy; 2026 Quality Runner · Spring Valley, CA · <a href="mailto:david@qualityrunner.com">david@qualityrunner.com</a></p>
+    <p>Snapshots use public information only: normal page loads and public DNS records. No forms are submitted without signed permission.</p>
+  </div>
+</footer>
+
+</body>
+</html>
