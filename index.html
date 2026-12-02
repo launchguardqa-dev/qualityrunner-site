@@ -95,6 +95,15 @@
   .contact-card p { margin: 0 0 12px; }
   .contact-card .big { font-size: 20px; font-weight: 600; }
   .contact-card .btn { margin-top: 6px; }
+  .contact-card form { display:flex; flex-direction:column; }
+  .contact-card label { font-size: 15px; font-weight: 600; margin: 12px 0 4px; }
+  .contact-card .opt { font-weight: 400; color: var(--muted); }
+  .contact-card input, .contact-card select, .contact-card textarea { font: inherit; font-size: 16px; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; width: 100%; }
+  .contact-card input:focus, .contact-card select:focus, .contact-card textarea:focus { outline: 2px solid var(--brand); outline-offset: 1px; border-color: var(--brand); }
+  .contact-card button { margin-top: 18px; font: inherit; font-weight: 600; cursor: pointer; }
+  .contact-card .alt-contact { margin: 16px 0 0; font-size: 14px; color: var(--muted); }
+  .hp { position: absolute; left: -9999px; }
+  section, #contact { scroll-margin-top: 76px; }
 
   footer { border-top: 1px solid var(--line); padding: 28px 0; color: var(--muted); font-size: 14px; }
   footer p { margin: 0 0 6px; }
@@ -245,15 +254,38 @@
   <div class="wrap about">
     <div>
       <h2>About</h2>
-      <p>I'm David Vasquez, a software quality assurance tester based in Spring Valley, California. My work is finding what breaks before customers do. Quality Runner brings that same daily testing to local businesses and nonprofits that don't have an IT team.</p>
+      <p>I'm David Vasquez, a software quality assurance engineer based in Spring Valley, California. My work is finding what breaks before customers do. Quality Runner brings that same daily testing to local businesses and nonprofits that don't have an IT team.</p>
       <p>I use AI tools to help run checks and draft reports, and I review every result personally. Quality Runner provides technical monitoring and setup. It doesn't provide legal, insurance or privacy-compliance advice.</p>
     </div>
     <div class="contact-card" id="contact">
       <h3 style="margin-top:0">Get your free snapshot</h3>
-      <p>Email or text me your business name and website. You'll get your one-page report within two business days.</p>
-      <p class="big"><a href="mailto:david@qualityrunner.com?subject=Free%20Lead-Path%20Snapshot">david@qualityrunner.com</a></p>
-      <p class="big"><a href="tel:+16199172907">(619) 917-2907</a></p>
-      <a class="btn" href="mailto:david@qualityrunner.com?subject=Free%20Lead-Path%20Snapshot">Request my snapshot</a>
+      <p>Tell me your business and website. You'll get your one-page report within two business days.</p>
+      <form name="snapshot-request" method="POST" action="/thanks.html" data-netlify="true" netlify-honeypot="bot-field">
+        <input type="hidden" name="form-name" value="snapshot-request">
+        <p class="hp"><label>Leave this empty: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+        <label for="f-name">Your name</label>
+        <input id="f-name" name="name" type="text" autocomplete="name" required>
+        <label for="f-biz">Business name</label>
+        <input id="f-biz" name="business" type="text" autocomplete="organization" required>
+        <label for="f-site">Website</label>
+        <input id="f-site" name="website" type="text" inputmode="url" placeholder="yourbusiness.com" required>
+        <label for="f-email">Email</label>
+        <input id="f-email" name="email" type="email" autocomplete="email" required>
+        <label for="f-phone">Phone <span class="opt">(optional)</span></label>
+        <input id="f-phone" name="phone" type="tel" autocomplete="tel">
+        <label for="f-issue">What's going on?</label>
+        <select id="f-issue" name="issue">
+          <option>Just want a free checkup</option>
+          <option>My emails go to spam</option>
+          <option>My contact form or booking page isn't working</option>
+          <option>My Google listing disappeared or was suspended</option>
+          <option>Something else</option>
+        </select>
+        <label for="f-msg">Anything else? <span class="opt">(optional)</span></label>
+        <textarea id="f-msg" name="message" rows="3"></textarea>
+        <button class="btn" type="submit">Request my free snapshot</button>
+      </form>
+      <p class="alt-contact">Prefer email or phone? <a href="mailto:david@qualityrunner.com?subject=Free%20Lead-Path%20Snapshot">david@qualityrunner.com</a> · <a href="tel:+16199172907">(619) 917-2907</a></p>
     </div>
   </div>
 </section>
