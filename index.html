@@ -133,6 +133,7 @@
       <a href="#how">How it works</a>
       <a href="#pricing">Pricing</a>
       <a href="#about">About</a>
+      <a href="/email-check.html">Free email check</a>
       <a class="btn small" href="#contact">Free snapshot</a>
     </nav>
   </div>
@@ -192,6 +193,7 @@
     <div>
       <h2>Check your own email in 30 seconds</h2>
       <p class="intro" style="margin-bottom:0">You don't have to take my word for it. This quick test shows what your customers see.</p>
+      <p style="margin:12px 0 0"><a class="btn small" href="/email-check.html">Or run the free 10-second email check &rarr;</a></p>
     </div>
     <ol>
       <li>Send an email from your business address to a personal Gmail account.</li>
@@ -298,5 +300,8 @@
   </div>
 </footer>
 
+<script>
+(function(){ var s=new URLSearchParams(location.search).get("site"); var f=document.getElementById("f-site"); if(s&&f){ f.value=s; } })();
+</script>
 </body>
 </html>

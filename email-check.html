@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Email Check: Are your business emails going to spam? | Quality Runner</title>
+<meta name="description" content="Free 10-second check: type your business domain and see if the email protections that keep quotes and invoices out of spam (SPF, DMARC, DKIM) are set up. Plain-English results.">
+<link rel="canonical" href="https://qualityrunner.com/email-check.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b5cad'/%3E%3Cpath d='M18 33l9 9 19-20' stroke='white' stroke-width='7' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --ink:#1f2933; --muted:#52606d; --brand:#0b5cad; --brand-dark:#084a8c;
+    --line:#d9e2ec; --soft:#f3f7fb; --bg:#ffffff; --card:#ffffff;
+    --pass:#1e7b34; --pass-bg:#e6f4ea; --fail:#b3261e; --fail-bg:#fdecea;
+    --warn:#8a5a00; --warn-bg:#fff4d6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ink:#e4e7eb; --muted:#9aa5b1; --brand:#5aa2f0; --brand-dark:#7db5f3;
+      --line:#323f4b; --soft:#1b2631; --bg:#111a22; --card:#16212b;
+      --pass:#7fd18f; --pass-bg:#1c3324; --fail:#f28b82; --fail-bg:#3a1f1d;
+      --warn:#f4c46b; --warn-bg:#3a2f16;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif; color:var(--ink); background:var(--bg); line-height:1.55; font-size:17px; }
+  a { color: var(--brand); }
+  .wrap { max-width: 820px; margin: 0 auto; padding: 0 20px; }
+  .top { border-bottom: 1px solid var(--line); background: var(--bg); }
+  .top .wrap { max-width:1040px; display:flex; align-items:center; justify-content:space-between; height: 64px; gap: 12px; }
+  .logo { display:flex; align-items:center; gap:10px; font-weight:700; font-size:20px; color:var(--ink); text-decoration:none; }
+  .logo svg { width:30px; height:30px; flex:none; }
+  .btn { display:inline-block; background:var(--brand); color:#fff !important; text-decoration:none; font-weight:600; padding: 12px 20px; border-radius: 8px; border: 2px solid var(--brand); font: inherit; font-weight:600; cursor:pointer; }
+  .btn:hover { background: var(--brand-dark); border-color: var(--brand-dark); }
+  .btn.small { padding: 8px 14px; font-size: 15px; }
+  @media (prefers-color-scheme: dark) { .btn { color:#0d1b2a !important; } }
+  .hero { padding: 56px 0 24px; }
+  .eyebrow { color: var(--brand); font-weight:600; font-size:14px; letter-spacing:.06em; text-transform:uppercase; margin:0 0 10px; }
+  h1 { font-size: 40px; line-height:1.12; margin: 0 0 14px; letter-spacing:-.01em; }
+  .lead { font-size: 19px; color: var(--muted); margin: 0 0 26px; }
+  form.check { display:flex; gap:10px; flex-wrap:wrap; }
+  form.check input { flex:1 1 280px; font: inherit; font-size:18px; color:var(--ink); background:var(--bg); border:2px solid var(--line); border-radius:8px; padding:12px 14px; }
+  form.check input:focus { outline:2px solid var(--brand); outline-offset:1px; border-color:var(--brand); }
+  .hint { color: var(--muted); font-size: 14px; margin: 10px 0 0; }
+  #err { color: var(--fail); font-size: 15px; margin: 10px 0 0; }
+  #results { margin: 28px 0 8px; }
+  .summary { border-radius: 12px; padding: 18px 20px; margin-bottom: 18px; font-size: 18px; }
+  .summary.good { background: var(--pass-bg); }
+  .summary.mid { background: var(--warn-bg); }
+  .summary.bad { background: var(--fail-bg); }
+  .summary b { display:block; font-size: 21px; margin-bottom: 4px; }
+  .row { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; margin-bottom: 12px; }
+  .row .head { display:flex; align-items:center; justify-content:space-between; gap: 12px; }
+  .row h3 { margin:0; font-size: 18px; }
+  .row p { margin: 8px 0 0; color: var(--muted); font-size: 16px; }
+  .row code { font-size: 13px; background: var(--soft); padding: 2px 6px; border-radius: 4px; word-break: break-all; }
+  .pill { font-size: 14px; font-weight: 700; padding: 4px 12px; border-radius: 999px; white-space: nowrap; }
+  .pill.ok { background: var(--pass-bg); color: var(--pass); }
+  .pill.warn { background: var(--warn-bg); color: var(--warn); }
+  .pill.bad { background: var(--fail-bg); color: var(--fail); }
+  .pill.info { background: var(--soft); color: var(--muted); }
+  .cta { background: var(--soft); border-left: 5px solid var(--brand); border-radius: 8px; padding: 20px 22px; margin: 24px 0; }
+  .cta h3 { margin: 0 0 6px; }
+  .cta p { margin: 0 0 14px; }
+  section.explain { padding: 32px 0 48px; border-top: 1px solid var(--line); margin-top: 32px; }
+  section.explain h2 { font-size: 26px; margin: 0 0 12px; }
+  section.explain h3 { margin: 22px 0 4px; font-size: 18px; }
+  section.explain p { margin: 0 0 10px; }
+  footer { border-top: 1px solid var(--line); padding: 28px 0; color: var(--muted); font-size: 14px; }
+  .spinner { display:inline-block; width:16px; height:16px; border:3px solid var(--line); border-top-color: var(--brand); border-radius:50%; animation: spin .8s linear infinite; vertical-align:-3px; margin-right:8px; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @media (max-width: 640px) { h1 { font-size: 30px; } .hero { padding-top: 36px; } .top .btn.small { display:none; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="/">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#0b5cad"/><path d="M18 33l9 9 19-20" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Quality Runner
+    </a>
+    <a class="btn small" href="/#contact">Free snapshot</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <p class="eyebrow">Free email check</p>
+    <h1>Are your business emails landing in spam?</h1>
+    <p class="lead">Type your business website or email address. In about 10 seconds you'll see whether the three protections that keep your quotes and invoices out of customers' spam folders are set up.</p>
+    <form class="check" id="checkForm" novalidate>
+      <label for="domain" class="hint" style="width:100%;margin:0 0 -4px">Your website or business email</label>
+      <input id="domain" type="text" inputmode="url" autocomplete="url" placeholder="yourbusiness.com" required>
+      <button class="btn" type="submit" id="go">Check my email</button>
+    </form>
+    <p id="err" role="alert" hidden></p>
+    <p class="hint">Uses public DNS records only, the same ones every email provider looks up. Nothing is sent to your inbox and nothing is stored.</p>
+  </div>
+
+  <div id="results" aria-live="polite"></div>
+
+  <section class="explain">
+    <h2>What these checks mean</h2>
+    <h3>Can receive email (MX)</h3>
+    <p>Your domain needs MX records so email sent to you@yourbusiness.com actually arrives.</p>
+    <h3>SPF: who's allowed to send for you</h3>
+    <p>A public list of the services allowed to send email as your business (for example Google Workspace, Microsoft 365, or your invoicing tool). Without it, receiving servers can't tell your real emails from fakes.</p>
+    <h3>DMARC: what to do with fakes</h3>
+    <p>Tells Gmail, Yahoo and others what to do with email that claims to be from you but fails the checks. Big email providers now expect it, and its absence is one reason legitimate business email gets filtered.</p>
+    <h3>DKIM: a tamper-proof signature</h3>
+    <p>A digital signature on every email you send. It can only be confirmed for sure by looking at one of your real emails, so this page checks the most common setups and the full Snapshot confirms it.</p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>&copy; 2026 Quality Runner · Spring Valley, CA · <a href="mailto:david@qualityrunner.com">david@qualityrunner.com</a> · <a href="tel:+16199172907">(619) 917-2907</a></p>
+    <p>This free check reads public DNS records through Google's public DNS service. It's a quick indicator, not a full audit, and it doesn't provide legal or compliance advice.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  const form = document.getElementById('checkForm');
+  const input = document.getElementById('domain');
+  const out = document.getElementById('results');
+  const err = document.getElementById('err');
+  const go = document.getElementById('go');
+
+  // Prefill from ?d=example.com so links can share a result
+  const qp = new URLSearchParams(location.search).get('d');
+  if (qp) { input.value = qp; setTimeout(()=>form.requestSubmit(), 50); }
+
+  function clean(raw){
+    let s = (raw || '').trim().toLowerCase();
+    if (s.includes('@')) s = s.split('@').pop();
+    s = s.replace(/^[a-z]+:\/\//, '').split('/')[0].split('?')[0].split('#')[0].split(':')[0];
+    s = s.replace(/^www\./, '').replace(/\.$/, '');
+    if (!/^[a-z0-9-]+(\.[a-z0-9-]+)+$/.test(s)) return null;
+    return s;
+  }
+
+  async function txt(name){
+    const r = await fetch('https://dns.google/resolve?name=' + encodeURIComponent(name) + '&type=TXT', {headers:{accept:'application/dns-json'}});
+    if (!r.ok) throw new Error('dns');
+    const j = await r.json();
+    return { status: j.Status, records: (j.Answer||[]).filter(a=>a.type===16).map(a=>a.data.replace(/^"|"$/g,'').replace(/"\s*"/g,'')) };
+  }
+  async function mx(name){
+    const r = await fetch('https://dns.google/resolve?name=' + encodeURIComponent(name) + '&type=MX', {headers:{accept:'application/dns-json'}});
+    if (!r.ok) throw new Error('dns');
+    const j = await r.json();
+    return { status: j.Status, records: (j.Answer||[]).filter(a=>a.type===15).map(a=>a.data) };
+  }
+  async function exists(name, type){
+    const r = await fetch('https://dns.google/resolve?name=' + encodeURIComponent(name) + '&type=' + type, {headers:{accept:'application/dns-json'}});
+    const j = await r.json();
+    return (j.Answer||[]).length > 0;
+  }
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+  function row(title, pill, cls, body, rec){
+    return `<div class="row"><div class="head"><h3>${title}</h3><span class="pill ${cls}">${pill}</span></div><p>${body}</p>${rec ? `<p><code>${esc(rec)}</code></p>` : ''}</div>`;
+  }
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    err.hidden = true;
+    const d = clean(input.value);
+    if (!d) { out.innerHTML = ''; err.textContent = 'Please enter a website like yourbusiness.com or an email like you@yourbusiness.com.'; err.hidden = false; input.focus(); return; }
+    const free = ['gmail.com','yahoo.com','hotmail.com','outlook.com','aol.com','icloud.com','live.com','msn.com','comcast.net','att.net','sbcglobal.net','cox.net'];
+    if (free.includes(d)) {
+      out.innerHTML = `<div class="summary mid"><b>You're using a free email address (${esc(d)}).</b>That's set up by ${esc(d)} itself, so there's nothing to check here. But customers often trust free addresses less, and you can't control their deliverability. A business address on your own domain is worth considering.</div>` + cta(d, 'mid');
+      return;
+    }
+    go.disabled = true; out.innerHTML = `<p><span class="spinner"></span>Checking ${esc(d)}…</p>`;
+    try {
+      const [mxR, spfR, dmarcR] = await Promise.all([mx(d), txt(d), txt('_dmarc.' + d)]);
+      if (mxR.status === 3 && spfR.status === 3) {
+        out.innerHTML = `<div class="summary bad"><b>We couldn't find ${esc(d)}.</b>Double-check the spelling. If it's a brand-new domain, it may not be live yet.</div>`;
+        return;
+      }
+      // DKIM: try common selectors
+      const sels = ['google','selector1','selector2','k1','default','s1','s2','dkim','mail'];
+      const dkimHits = await Promise.all(sels.map(s => exists(s + '._domainkey.' + d, 'TXT').then(t => t || exists(s + '._domainkey.' + d, 'CNAME')).catch(()=>false)));
+      const dkimFound = sels.filter((s,i)=>dkimHits[i]);
+
+      let score = 0, rows = '';
+      // MX
+      if (mxR.records.length) { rows += row('Can receive email (MX)', 'Set up', 'ok', 'Email sent to your domain has somewhere to go.'); }
+      else { rows += row('Can receive email (MX)', 'Missing', 'bad', 'No mail servers found, so email sent to addresses at this domain will bounce. If you don\'t use email on this domain, that may be on purpose.'); }
+
+      // SPF
+      const spfs = spfR.records.filter(r => /^v=spf1/i.test(r));
+      if (spfs.length === 0) { rows += row('SPF: who can send for you', 'Missing', 'bad', 'No SPF record. Receiving servers can\'t verify that your emails really come from you, which makes spam filtering more likely.'); }
+      else if (spfs.length > 1) { rows += row('SPF: who can send for you', 'Needs a fix', 'warn', 'There are ' + spfs.length + ' SPF records. There should be exactly one; multiple records make SPF fail.', spfs.join('  |  ')); score += 0.5; }
+      else if (/\+all/i.test(spfs[0])) { rows += row('SPF: who can send for you', 'Needs a fix', 'warn', 'Your SPF ends in "+all", which lets anyone send as you. It should usually end in "~all" or "-all".', spfs[0]); score += 0.5; }
+      else { rows += row('SPF: who can send for you', 'Set up', 'ok', 'Your domain lists who is allowed to send email for you.', spfs[0]); score += 1; }
+
+      // DMARC
+      const dm = dmarcR.records.find(r => /^v=DMARC1/i.test(r));
+      if (!dm) { rows += row('DMARC: what to do with fakes', 'Missing', 'bad', 'No DMARC record. Gmail and Yahoo increasingly expect one, and without it your domain is easier to impersonate and your real email is more likely to be filtered.'); }
+      else {
+        const p = ((dm.match(/;\s*p=([a-z]+)/i) || dm.match(/\bp=([a-z]+)/i) || [])[1] || '').toLowerCase();
+        if (p === 'none') { rows += row('DMARC: what to do with fakes', 'Started', 'warn', 'DMARC is set to "monitor only" (p=none). That\'s a good first step; once SPF and DKIM pass reliably, it can be tightened so fakes are blocked.', dm); score += 0.75; }
+        else if (p === 'quarantine' || p === 'reject') { rows += row('DMARC: what to do with fakes', 'Set up', 'ok', 'DMARC is set to "' + esc(p) + '", so emails pretending to be you are filtered or blocked.', dm); score += 1; }
+        else { rows += row('DMARC: what to do with fakes', 'Needs a fix', 'warn', 'A DMARC record exists but its policy couldn\'t be read.', dm); score += 0.5; }
+      }
+
+      // DKIM
+      if (dkimFound.length) { rows += row('DKIM: tamper-proof signature', 'Found', 'ok', 'Found a DKIM key for a common setup (' + esc(dkimFound.join(', ')) + '). The full Snapshot confirms it on a real email.'); score += 1; }
+      else { rows += row('DKIM: tamper-proof signature', 'Not confirmed', 'info', 'We checked the most common setups and didn\'t find a DKIM key. You may still have one under a custom name; the full Snapshot confirms it by looking at a real email.'); score += 0.25; }
+
+      const level = score >= 2.75 ? 'good' : score >= 1.5 ? 'mid' : 'bad';
+      const headline = level === 'good' ? `Looking good: ${esc(d)} has the main protections in place.`
+                     : level === 'mid' ? `Partly protected: ${esc(d)} is missing some protections.`
+                     : `At risk: ${esc(d)} is missing key protections.`;
+      const sub = level === 'good' ? 'Your basics are set up. Problems can still creep in after changes to your website, email provider, or invoicing tools.'
+                : 'Missing or weak protections are a common reason quotes, invoices and replies end up in customers\' spam folders. The fixes are usually quick.';
+      out.innerHTML = `<div class="summary ${level}"><b>${headline}</b>${sub}</div>` + rows + cta(d, level);
+    } catch (ex) {
+      out.innerHTML = '';
+      err.textContent = 'Something went wrong reaching the DNS service. Please try again in a moment.'; err.hidden = false;
+    } finally { go.disabled = false; }
+  });
+
+  function cta(d, level){
+    const h = level === 'good' ? 'Want to be sure it stays that way?' : 'Want this fixed?';
+    const p = level === 'good'
+      ? 'Get a free Lead-Path Snapshot: I also check your contact form, booking page and website, and send you a one-page report.'
+      : 'Get a free Lead-Path Snapshot: a one-page report with plain-English fixes for your email setup, plus a check of your contact form and booking page. Setup help is available if you want it done for you.';
+    return `<div class="cta"><h3>${h}</h3><p>${p}</p><a class="btn" href="/?site=${encodeURIComponent(d)}#contact">Get my free snapshot</a></div>`;
+  }
+})();
+</script>
+</body>
+</html>
